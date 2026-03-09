@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moosa Gasim | Attorney at Law</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --deep: #0d1f3c;
+      --blue1: #1a3a6b;
+      --blue2: #1e5cb3;
+      --blue3: #2d7dd2;
+      --accent: #5ba3e0;
+      --gold: #c8a96e;
+      --light: #e8f1fb;
+      --white: #f5f8ff;
+      --text: #cdd8ee;
+      --muted: #7a93b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND MESH ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(29,92,179,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(45,125,210,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 60% 30%, rgba(91,163,224,0.07) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 6%;
+      background: rgba(10,22,40,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(91,163,224,0.1);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue2), var(--blue3));
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 3px;
+      letter-spacing: 0.08em !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 6%;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-width: 700px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--blue2), var(--blue3));
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(30,92,179,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(30,92,179,0.5);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid rgba(91,163,224,0.35);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(91,163,224,0.08);
+    }
+
+    .hero-deco {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(400px, 38vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(91,163,224,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1.5s ease both 0.3s;
+    }
+
+    .hero-deco::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(91,163,224,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-deco::after {
+      content: '⚖';
+      font-size: clamp(4rem, 8vw, 7rem);
+      color: rgba(91,163,224,0.08);
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 6%;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blue2), transparent);
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 0.97rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      padding: 2rem;
+      border: 1px solid rgba(91,163,224,0.12);
+      border-radius: 6px;
+      background: rgba(13,31,60,0.5);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(91,163,224,0.3);
+      transform: translateY(-4px);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── PRACTICE AREAS ── */
+    #practice { background: rgba(13,31,60,0.3); }
+
+    .practice-header { max-width: 550px; margin-bottom: 4rem; }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .practice-card {
+      padding: 2.2rem;
+      border: 1px solid rgba(91,163,224,0.1);
+      border-radius: 6px;
+      background: rgba(10,22,40,0.6);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .practice-card:hover {
+      border-color: rgba(91,163,224,0.3);
+      background: rgba(26,58,107,0.3);
+      transform: translateY(-4px);
+    }
+
+    .practice-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .practice-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .practice-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    
+    #blog { background: rgba(13,31,60,0.3); }
+    /* ── BLOG ── */
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      border: 1px solid rgba(91,163,224,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(13,31,60,0.5);
+      transition: all 0.3s;
+    }
+
+    .blog-card:hover {
+      border-color: rgba(91,163,224,0.25);
+      transform: translateY(-4px);
+    }
+
+    .blog-img {
+      height: 180px;
+      background: linear-gradient(135deg, var(--blue1), var(--blue2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      opacity: 0.6;
+    }
+
+    .blog-body { padding: 1.8rem; }
+
+    .blog-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .blog-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 0.7rem;
+    }
+
+    .blog-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .blog-read {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+
+    .blog-read:hover { gap: 0.7rem; }
+
+    /* ── BOOKING ── */
+    #booking { background: rgba(13,31,60,0.3); }
+
+    .booking-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .booking-info p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(91,163,224,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* ── FORM ── */
+    .form-group { margin-bottom: 1.4rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(91,163,224,0.15);
+      border-radius: 4px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue3);
+    }
+
+    .form-group select option { background: var(--deep); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--blue2), var(--blue3));
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(30,92,179,0.3);
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(30,92,179,0.5);
+    }
+
+    .success-msg {
+      display: none;
+      padding: 1rem;
+      background: rgba(45,125,210,0.15);
+      border: 1px solid rgba(91,163,224,0.3);
+      border-radius: 4px;
+      color: var(--accent);
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 6%;
+      border-top: 1px solid rgba(91,163,224,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #about, .booking-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .hero-deco { display: none; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .blog-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Moosa <span>Gasim</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#blog">Insights</a></li>
+      <li><a href="#booking" class="nav-cta">Book Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Attorney at Law</div>
+      <h1>Trusted Legal<br>Counsel for<br><em>Every Matter</em></h1>
+      <p class="hero-sub">
+        Decades of experience across all areas of law. From personal matters to complex litigation, Moosa Gasim provides clear, strategic, and compassionate legal representation.
+      </p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Schedule Consultation</a>
+        <a href="#practice" class="btn-ghost">Practice Areas</a>
+      </div>
+    </div>
+    <div class="hero-deco"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text reveal">
+      <div class="section-label">About</div>
+      <h2 class="section-title">A Lawyer Who<br><em>Fights for You</em></h2>
+      <div class="divider"></div>
+      <p>Moosa Gasim is a distinguished attorney with a comprehensive practice spanning all major areas of law. With a deep commitment to justice and an unwavering dedication to clients, he brings both expertise and empathy to every case.</p>
+      <p>Whether you are facing a personal legal challenge, a business dispute, or a complex civil matter, Moosa Gasim provides the clarity and strategic counsel you need to navigate the legal system with confidence.</p>
+      <p>Every client deserves strong, informed representation — and that is exactly what Moosa Gasim delivers.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">All</div>
+        <div class="stat-label">Areas of Law</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Focus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Free</div>
+        <div class="stat-label">Initial Consultation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Available for Urgent Cases</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section id="practice">
+    <div class="practice-header reveal">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">Practice <em>Areas</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card reveal">
+        <span class="practice-icon">👨‍👩‍👧</span>
+        <h3>Family Law</h3>
+        <p>Divorce, child custody, adoption, and all family-related legal matters handled with sensitivity and professionalism.</p>
+      </div>
+      <div class="practice-card reveal">
+        <span class="practice-icon">🏛️</span>
+        <h3>Criminal Defense</h3>
+        <p>Vigorous defense for individuals facing criminal charges at all levels, protecting your rights from investigation through trial.</p>
+      </div>
+      <div class="practice-card reveal">
+        <span class="practice-icon">🏢</span>
+        <h3>Corporate Law</h3>
+        <p>Business formation, contracts, mergers, acquisitions, and ongoing corporate governance for businesses of all sizes.</p>
+      </div>
+      <div class="practice-card reveal">
+        <span class="practice-icon">🏠</span>
+        <h3>Real Estate</h3>
+        <p>Property transactions, disputes, landlord-tenant issues, and real estate litigation handled efficiently.</p>
+      </div>
+      <div class="practice-card reveal">
+        <span class="practice-icon">✈️</span>
+        <h3>Immigration</h3>
+        <p>Visa applications, residency, citizenship, and immigration disputes navigated with expertise and care.</p>
+      </div>
+      <div class="practice-card reveal">
+        <span class="practice-icon">📜</span>
+        <h3>Civil Litigation</h3>
+        <p>Representation in civil disputes, contract breaches, personal injury claims, and complex multi-party litigation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="blog-header reveal">
+      <div>
+        <div class="section-label">Knowledge</div>
+        <h2 class="section-title">Legal <em>Insights</em></h2>
+      </div>
+      <a href="#" class="btn-ghost" style="white-space:nowrap">All Articles →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img">⚖️</div>
+        <div class="blog-body">
+          <div class="blog-tag">Family Law</div>
+          <h3>What to Expect During a Divorce Proceeding</h3>
+          <p>A step-by-step breakdown of the divorce process, timelines, and how to protect your interests from day one.</p>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img">🏢</div>
+        <div class="blog-body">
+          <div class="blog-tag">Corporate</div>
+          <h3>5 Legal Mistakes New Businesses Make</h3>
+          <p>From skipping contracts to misclassifying employees — the most common legal pitfalls entrepreneurs face and how to avoid them.</p>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img">🛡️</div>
+        <div class="blog-body">
+          <div class="blog-tag">Criminal Defense</div>
+          <h3>Your Rights When Questioned by Police</h3>
+          <p>Understanding your constitutional rights during police interactions — what you must answer, and what you don't.</p>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING + CONTACT -->
+  <section id="booking">
+    <div class="booking-inner">
+      <div class="booking-info reveal">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Book a <em>Consultation</em></h2>
+        <div class="divider"></div>
+        <p>Ready to take the next step? Schedule a consultation with Moosa Gasim and get the legal clarity you need. The first consultation is free.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <span>+960 777 3527</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <span>moosagasim@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <span>Mon – Sat, 9:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm" action="https://formspree.io/f/xkoqopzv" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="first_name" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="last_name" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="+960 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Area of Law</label>
+            <select name="area">
+              <option value="">Select area...</option>
+              <option>Family Law</option>
+              <option>Criminal Defense</option>
+              <option>Corporate Law</option>
+              <option>Real Estate</option>
+              <option>Immigration</option>
+              <option>Civil Litigation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" name="date" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="Briefly describe your situation..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Request</button>
+          <div class="success-msg" id="successMsg">✓ Your request has been sent! We'll be in touch shortly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Moosa <span>Gasim</span> · Attorney at Law</div>
+    <p>© 2025 Moosa Gasim. All rights reserved.</p>
+    <p style="font-size:0.72rem; color: var(--muted); max-width:300px; text-align:right;">This website is for informational purposes only and does not constitute legal advice.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submission (demo — works with Formspree when ID is set)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          document.getElementById('successMsg').style.display = 'block';
+          btn.textContent = 'Sent!';
+        } else {
+          btn.textContent = 'Error — try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Error — try again';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
